@@ -1,0 +1,722 @@
+{
+  "creator": "Yosys 0.67 (git sha1 2d1509d1b, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "modules": {
+    "power_manager": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "power_manager/rtl/power_manager.v:54.1-191.10"
+      },
+      "parameter_default_values": {
+        "AW": "00000000000000000000000000001000",
+        "DW": "00000000000000000000000000100000"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst_n": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "boot_scan_active_i": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "core_gate_en_o": {
+          "direction": "output",
+          "bits": [ 5 ]
+        },
+        "boot_gate_en_o": {
+          "direction": "output",
+          "bits": [ 6 ]
+        },
+        "s_awaddr": {
+          "direction": "input",
+          "bits": [ 7, 8, 9, 10, 11, 12, 13, 14 ]
+        },
+        "s_awvalid": {
+          "direction": "input",
+          "bits": [ 15 ]
+        },
+        "s_wdata": {
+          "direction": "input",
+          "bits": [ 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47 ]
+        },
+        "s_wstrb": {
+          "direction": "input",
+          "bits": [ 48, 49, 50, 51 ]
+        },
+        "s_wvalid": {
+          "direction": "input",
+          "bits": [ 52 ]
+        },
+        "s_bvalid": {
+          "direction": "output",
+          "bits": [ 53 ]
+        },
+        "s_bready": {
+          "direction": "input",
+          "bits": [ 54 ]
+        }
+      },
+      "cells": {
+        "$auto$proc_dff.cc:242:proc_dff$162": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56 ],
+            "B": [ 57, 58 ],
+            "S": [ 3 ],
+            "Y": [ 59, 60 ]
+          }
+        },
+        "$eq$power_manager/rtl/power_manager.v:148$11": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:148.21-148.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7, 8, 9, 10, 11, 12, 13, 14 ],
+            "B": [ "0", "0", "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 61 ]
+          }
+        },
+        "$logic_and$power_manager/rtl/power_manager.v:144$10": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:144.17-144.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "B": [ 52 ],
+            "Y": [ 62 ]
+          }
+        },
+        "$logic_and$power_manager/rtl/power_manager.v:155$13": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:155.22-155.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 53 ],
+            "B": [ 54 ],
+            "Y": [ 63 ]
+          }
+        },
+        "$procdff$157": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 64 ],
+            "Q": [ 53 ]
+          }
+        },
+        "$procdff$164": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 59, 60 ],
+            "Q": [ 55, 56 ]
+          }
+        },
+        "$procdff$169": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 65 ],
+            "Q": [ 66 ]
+          }
+        },
+        "$procdff$174": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:127.1-131.4"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 55, 56 ],
+            "Q": [ 55, 56 ]
+          }
+        },
+        "$procmux$73": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:155.22-155.42|power_manager/rtl/power_manager.v:155.18-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 66 ],
+            "B": [ "0" ],
+            "S": [ 63 ],
+            "Y": [ 67 ]
+          }
+        },
+        "$procmux$76": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "power_manager/rtl/power_manager.v:152.22-152.31|power_manager/rtl/power_manager.v:152.18-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 66 ],
+            "B": [ 67 ],
+            "S": [ 53 ],
+            "Y": [ 68 ]
+          }
+        },
+        "$procmux$79": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:144.17-144.38|power_manager/rtl/power_manager.v:144.13-151.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 66 ],
+            "B": [ "1" ],
+            "S": [ 62 ],
+            "Y": [ 69 ]
+          }
+        },
+        "$procmux$81": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "power_manager/rtl/power_manager.v:143.13-143.24|power_manager/rtl/power_manager.v:143.9-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 69 ],
+            "B": [ 68 ],
+            "S": [ 66 ],
+            "Y": [ 65 ]
+          }
+        },
+        "$procmux$84": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:149.25-149.35|power_manager/rtl/power_manager.v:149.21-149.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56 ],
+            "B": [ 16, 17 ],
+            "S": [ 48 ],
+            "Y": [ 70, 71 ]
+          }
+        },
+        "$procmux$86": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:148.21-148.42|power_manager/rtl/power_manager.v:148.17-150.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56 ],
+            "B": [ 70, 71 ],
+            "S": [ 61 ],
+            "Y": [ 72, 73 ]
+          }
+        },
+        "$procmux$88": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:144.17-144.38|power_manager/rtl/power_manager.v:144.13-151.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56 ],
+            "B": [ 72, 73 ],
+            "S": [ 62 ],
+            "Y": [ 74, 75 ]
+          }
+        },
+        "$procmux$90": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "power_manager/rtl/power_manager.v:143.13-143.24|power_manager/rtl/power_manager.v:143.9-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ 55, 56 ],
+            "S": [ 66 ],
+            "Y": [ 57, 58 ]
+          }
+        },
+        "$procmux$92": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:155.22-155.42|power_manager/rtl/power_manager.v:155.18-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 53 ],
+            "B": [ "0" ],
+            "S": [ 63 ],
+            "Y": [ 76 ]
+          }
+        },
+        "$procmux$95": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "power_manager/rtl/power_manager.v:152.22-152.31|power_manager/rtl/power_manager.v:152.18-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ 76 ],
+            "S": [ 53 ],
+            "Y": [ 77 ]
+          }
+        },
+        "$procmux$98": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "power_manager/rtl/power_manager.v:143.13-143.24|power_manager/rtl/power_manager.v:143.9-158.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 53 ],
+            "B": [ 77 ],
+            "S": [ 66 ],
+            "Y": [ 64 ]
+          }
+        },
+        "$ternary$power_manager/rtl/power_manager.v:113$4": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:113.25-113.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ 4 ],
+            "S": [ 56 ],
+            "Y": [ 6 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\s_bvalid[0:0]": {
+          "hide_name": 1,
+          "bits": [ 64 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          }
+        },
+        "$0\\wr_pending[0:0]": {
+          "hide_name": 1,
+          "bits": [ 65 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          }
+        },
+        "$1\\pm_ctrl_r[1:0]": {
+          "hide_name": 1,
+          "bits": [ 57, 58 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:137.1-160.4"
+          }
+        },
+        "$auto$rtlil.cc:3399:Mux$163": {
+          "hide_name": 1,
+          "bits": [ 59, 60 ],
+          "attributes": {
+          }
+        },
+        "$eq$power_manager/rtl/power_manager.v:148$11_Y": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:148.21-148.42"
+          }
+        },
+        "$logic_and$power_manager/rtl/power_manager.v:144$10_Y": {
+          "hide_name": 1,
+          "bits": [ 62 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:144.17-144.38"
+          }
+        },
+        "$logic_and$power_manager/rtl/power_manager.v:155$13_Y": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:155.22-155.42"
+          }
+        },
+        "$procmux$73_Y": {
+          "hide_name": 1,
+          "bits": [ 67 ],
+          "attributes": {
+          }
+        },
+        "$procmux$76_Y": {
+          "hide_name": 1,
+          "bits": [ 68 ],
+          "attributes": {
+          }
+        },
+        "$procmux$79_Y": {
+          "hide_name": 1,
+          "bits": [ 69 ],
+          "attributes": {
+          }
+        },
+        "$procmux$84_Y": {
+          "hide_name": 1,
+          "bits": [ 70, 71 ],
+          "attributes": {
+          }
+        },
+        "$procmux$86_Y": {
+          "hide_name": 1,
+          "bits": [ 72, 73 ],
+          "attributes": {
+          }
+        },
+        "$procmux$88_Y": {
+          "hide_name": 1,
+          "bits": [ 74, 75 ],
+          "attributes": {
+          }
+        },
+        "$procmux$92_Y": {
+          "hide_name": 1,
+          "bits": [ 76 ],
+          "attributes": {
+          }
+        },
+        "$procmux$95_Y": {
+          "hide_name": 1,
+          "bits": [ 77 ],
+          "attributes": {
+          }
+        },
+        "boot_gate_en_o": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:73.17-73.31"
+          }
+        },
+        "boot_scan_active_i": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:66.17-66.35"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:58.17-58.20"
+          }
+        },
+        "core_gate_en_o": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:72.17-72.31"
+          }
+        },
+        "pm_ctrl_r": {
+          "hide_name": 0,
+          "bits": [ 55, 56 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:98.11-98.20"
+          }
+        },
+        "rst_n": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:59.17-59.22"
+          }
+        },
+        "s_awaddr": {
+          "hide_name": 0,
+          "bits": [ 7, 8, 9, 10, 11, 12, 13, 14 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:76.27-76.35"
+          }
+        },
+        "s_awvalid": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:77.27-77.36"
+          }
+        },
+        "s_bready": {
+          "hide_name": 0,
+          "bits": [ 54 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:85.28-85.36"
+          }
+        },
+        "s_bvalid": {
+          "hide_name": 0,
+          "bits": [ 53 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:84.28-84.36"
+          }
+        },
+        "s_wdata": {
+          "hide_name": 0,
+          "bits": [ 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:79.27-79.34"
+          }
+        },
+        "s_wstrb": {
+          "hide_name": 0,
+          "bits": [ 48, 49, 50, 51 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:80.28-80.35"
+          }
+        },
+        "s_wvalid": {
+          "hide_name": 0,
+          "bits": [ 52 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:81.27-81.35"
+          }
+        },
+        "wr_pending": {
+          "hide_name": 0,
+          "bits": [ 66 ],
+          "attributes": {
+            "src": "power_manager/rtl/power_manager.v:136.5-136.15"
+          }
+        }
+      }
+    }
+  }
+}

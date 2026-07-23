@@ -1,0 +1,464 @@
+$date
+	Sun Jul 19 21:52:13 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_power_manager $end
+$var wire 1 ! s_wready $end
+$var wire 1 " s_rvalid $end
+$var wire 2 # s_rresp [1:0] $end
+$var wire 32 $ s_rdata [31:0] $end
+$var wire 1 % s_bvalid $end
+$var wire 2 & s_bresp [1:0] $end
+$var wire 1 ' s_awready $end
+$var wire 1 ( s_arready $end
+$var wire 1 ) core_gate_en_o $end
+$var wire 1 * boot_gate_en_o $end
+$var parameter 32 + AW $end
+$var parameter 32 , DW $end
+$var reg 1 - boot_done_i $end
+$var reg 1 . boot_ok_i $end
+$var reg 1 / boot_scan_active_i $end
+$var reg 1 0 clk $end
+$var reg 1 1 core_clk_en_i $end
+$var reg 1 2 core_faulted_i $end
+$var reg 1 3 core_halted_i $end
+$var reg 1 4 core_sleeping_i $end
+$var reg 32 5 rd [31:0] $end
+$var reg 1 6 rst_n $end
+$var reg 8 7 s_araddr [7:0] $end
+$var reg 1 8 s_arvalid $end
+$var reg 8 9 s_awaddr [7:0] $end
+$var reg 1 : s_awvalid $end
+$var reg 1 ; s_bready $end
+$var reg 1 < s_rready $end
+$var reg 32 = s_wdata [31:0] $end
+$var reg 4 > s_wstrb [3:0] $end
+$var reg 1 ? s_wvalid $end
+$var integer 32 @ errors [31:0] $end
+$scope module dut $end
+$var wire 1 - boot_done_i $end
+$var wire 1 . boot_ok_i $end
+$var wire 1 / boot_scan_active_i $end
+$var wire 1 0 clk $end
+$var wire 1 1 core_clk_en_i $end
+$var wire 1 2 core_faulted_i $end
+$var wire 1 3 core_halted_i $end
+$var wire 1 4 core_sleeping_i $end
+$var wire 1 6 rst_n $end
+$var wire 8 A s_araddr [7:0] $end
+$var wire 1 8 s_arvalid $end
+$var wire 8 B s_awaddr [7:0] $end
+$var wire 1 : s_awvalid $end
+$var wire 1 ; s_bready $end
+$var wire 1 < s_rready $end
+$var wire 32 C s_wdata [31:0] $end
+$var wire 4 D s_wstrb [3:0] $end
+$var wire 1 ? s_wvalid $end
+$var wire 32 E status_word [31:0] $end
+$var wire 1 ) core_gate_en_o $end
+$var wire 1 F core_gate_allowed $end
+$var wire 1 * boot_gate_en_o $end
+$var wire 1 G boot_gate_allowed $end
+$var parameter 8 H ADDR_CTRL $end
+$var parameter 8 I ADDR_STATUS $end
+$var parameter 32 J AW $end
+$var parameter 32 K DW $end
+$var reg 8 L ar_addr_r [7:0] $end
+$var reg 2 M pm_ctrl_r [1:0] $end
+$var reg 1 N rd_pending $end
+$var reg 1 ( s_arready $end
+$var reg 1 ' s_awready $end
+$var reg 2 O s_bresp [1:0] $end
+$var reg 1 % s_bvalid $end
+$var reg 32 P s_rdata [31:0] $end
+$var reg 2 Q s_rresp [1:0] $end
+$var reg 1 " s_rvalid $end
+$var reg 1 ! s_wready $end
+$var reg 1 R wr_pending $end
+$upscope $end
+$scope task axi_read $end
+$var reg 8 S a [7:0] $end
+$var reg 32 T d [31:0] $end
+$upscope $end
+$scope task axi_write $end
+$var reg 8 U a [7:0] $end
+$var reg 32 V d [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 K
+b1000 J
+b0 I
+b100 H
+b100000 ,
+b1000 +
+$end
+#0
+$dumpvars
+bx V
+bx U
+bx T
+bx S
+0R
+b0 Q
+b0 P
+b0 O
+0N
+b0 M
+bx L
+0G
+0F
+b10 E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
+0?
+b0 >
+b0 =
+0<
+0;
+0:
+b0 9
+08
+b0 7
+06
+bx 5
+04
+03
+02
+11
+00
+0/
+0.
+0-
+1*
+1)
+0(
+0'
+b0 &
+0%
+b0 $
+b0 #
+0"
+0!
+$end
+#5000
+10
+#10000
+00
+#15000
+10
+#20000
+00
+#25000
+10
+#30000
+00
+#35000
+10
+#40000
+16
+00
+#45000
+10
+#50000
+00
+#55000
+b100000 E
+1/
+01
+10
+#60000
+00
+#65000
+10
+#66000
+b0 E
+0/
+#70000
+00
+#75000
+10
+#76000
+b101100 E
+1/
+14
+13
+#80000
+00
+#85000
+b0 S
+10
+#90000
+00
+#95000
+1<
+18
+10
+#100000
+00
+#105000
+1N
+b0 L
+1(
+10
+#110000
+00
+#115000
+1"
+b101100 $
+b101100 P
+0(
+08
+10
+#120000
+00
+#125000
+0N
+0"
+b101100 T
+10
+#130000
+00
+#135000
+0<
+b1 V
+b100 U
+b101100 5
+10
+#140000
+00
+#145000
+1;
+1?
+b1111 >
+b1111 D
+b1 =
+b1 C
+1:
+b100 9
+b100 B
+10
+#150000
+00
+#155000
+0)
+1F
+b1 M
+1R
+1!
+1'
+10
+#160000
+00
+#165000
+1%
+0!
+0'
+0?
+0:
+10
+#170000
+00
+#175000
+0R
+0%
+10
+#180000
+00
+#185000
+0;
+10
+#190000
+00
+#195000
+10
+#196000
+b101110 E
+1)
+11
+#200000
+00
+#205000
+10
+#206000
+b1110 E
+0/
+#210000
+00
+#215000
+10
+#216000
+b10 V
+#220000
+00
+#225000
+1;
+1?
+b10 =
+b10 C
+1:
+10
+#230000
+00
+#235000
+0*
+0F
+1G
+b10 M
+1R
+1!
+1'
+10
+#240000
+00
+#245000
+1%
+0!
+0'
+0?
+0:
+10
+#250000
+00
+#255000
+0R
+0%
+10
+#260000
+00
+#265000
+0;
+b101100 E
+1*
+1/
+01
+10
+#270000
+00
+#275000
+10
+#276000
+b1100 E
+0*
+0/
+#280000
+00
+#285000
+10
+#286000
+b11 V
+#290000
+00
+#295000
+1;
+1?
+b11 =
+b11 C
+1:
+10
+#300000
+00
+#305000
+0)
+1F
+b11 M
+1R
+1!
+1'
+10
+#310000
+00
+#315000
+1%
+0!
+0'
+0?
+0:
+10
+#320000
+00
+#325000
+0R
+0%
+10
+#330000
+00
+#335000
+0;
+b1110 E
+1)
+11
+10
+#340000
+00
+#345000
+10
+#346000
+b100 S
+#350000
+00
+#355000
+1<
+18
+b100 7
+b100 A
+10
+#360000
+00
+#365000
+1N
+b100 L
+1(
+10
+#370000
+00
+#375000
+1"
+b11 $
+b11 P
+0(
+08
+10
+#380000
+00
+#385000
+0N
+0"
+b11 T
+10
+#390000
+00
+#395000
+0<
+b11 5
+10
+#400000
+00
+#405000
+10
+#410000
+00
+#415000
+10
+#420000
+00
+#425000
+10
+#430000
+00
+#435000
+10
+#440000
+00
+#445000
+10
